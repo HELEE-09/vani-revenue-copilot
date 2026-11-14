@@ -1,0 +1,63 @@
+import type { Deal } from "./types";
+
+/** Four pre-populated Indian B2B deals. Values are net of discount, before GST. */
+export function makeSeedDeals(): Deal[] {
+  return [
+    {
+      id: "deal-mehta",
+      client: "Mehta Traders",
+      city: "Surat",
+      contact: "Rakesh Mehta",
+      owner: "Karan S.",
+      stage: "Qualified",
+      tier: "Pro",
+      units: 30,
+      discount: 0,
+      value: 150000,
+      daysSinceActivity: 2,
+      notes: [{ id: "seed-1", text: "Intro call done. Interested in Pro tier for 3 showrooms.", label: "2 days ago" }],
+    },
+    {
+      id: "deal-apex",
+      client: "Apex Textiles",
+      city: "Vadodara",
+      contact: "Nisha Patel",
+      owner: "Meera J.",
+      stage: "Negotiation",
+      tier: "Enterprise",
+      units: 25,
+      discount: 0,
+      value: 300000,
+      daysSinceActivity: 9,
+      notes: [{ id: "seed-2", text: "Procurement reviewing Enterprise pricing; awaiting CFO sign-off.", label: "9 days ago" }],
+    },
+    {
+      id: "deal-bharat",
+      client: "Bharat Logistics",
+      city: "Chennai",
+      contact: "Arjun Rao",
+      owner: "Vikram R.",
+      stage: "Proposal Sent",
+      tier: "Pro",
+      units: 60,
+      discount: 10,
+      value: 270000,
+      daysSinceActivity: 12,
+      notes: [{ id: "seed-3", text: "Proposal shared. Fleet onboarding timeline still pending.", label: "12 days ago" }],
+    },
+    {
+      id: "deal-kirana",
+      client: "KiranaKart",
+      city: "Bengaluru",
+      contact: "Priya Iyer",
+      owner: "Ananya K.",
+      stage: "Qualified",
+      tier: "Starter",
+      units: 150,
+      discount: 10,
+      value: 270000,
+      daysSinceActivity: 8,
+      notes: [{ id: "seed-4", text: "Pilot across 150 partner stores; wants Kannada onboarding material.", label: "8 days ago" }],
+    },
+  ];
+}
