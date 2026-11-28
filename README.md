@@ -1,64 +1,59 @@
-# Vani Revenue Copilot
+# VaniOps — Voice-First RevOps Copilot for Bharat
 
-Build a responsive, voice-first web application called "VaniOps" (Voice-First RevOps Copilot) for Indian B2B field sales reps, regional distributors, and RevOps managers.
+VaniOps is a responsive, voice-first Revenue Operations (RevOps) copilot built for Indian B2B field sales executives, regional distributors, and RevOps managers. It turns messy spoken updates (in English, Hinglish, and regional Indian languages) into structured CRM deal updates, GST-compliant quotes, Statements of Work (SOWs), scheduled follow-up meetings, and conversational pipeline audits.
 
-1. Users & Languages
+- **Live Deployed App:** [https://vani-revenue-copilot.lovable.app/](https://vani-revenue-copilot.lovable.app/)
+- **GitHub Repository:** [https://github.com](https://github.com)
 
-• Target Users: Field sales executives visiting shops/factories (e.g., in Surat, Vadodara, Bengaluru), startup Account Executives, and RevOps managers auditing revenue.
+## Key Capabilities
+- **Voice-First Capture (Wispr Flow + Web Speech API):** Dictate updates directly via Wispr Flow or the browser microphone into a live transcript bar.
+- **Instant Multi-Action Execution:** One spoken command simultaneously updates the CRM Pipeline Board, generates a GST-calculated Proposal & SOW, and creates a scheduled meeting card.
+- **Human-in-the-Loop Error Recovery:** Highlights extracted entities (Client, ₹ Amount, Discount %, Date/Time) as editable inline pills and flags noisy or ambiguous inputs before locking quotes.
+- **Manager Pipeline Audit:** Run spoken revenue queries (e.g., *"Show me all deals over 2 lakhs stuck this week"*) to filter stalled deals and trigger instant follow-up nudges.
 
-• Languages & Accents: Must support Indian English accents, code-switched Hinglish, and regional Indian inputs (Hindi, Gujarati, Tamil) transcribed via Wispr Flow or browser Web Speech API into a live, auto-focused voice input bar, always normalizing final business records into clean English.
+## How to Run with Docker Compose
 
-2. Step-by-Step Voice Flow
+1. Clone the repository:
+   ```bash
+   git clone https://github.com.git
+   cd vani-revenue-copilot
+   ```
 
-• Step 1 (Capture): The home screen opens directly to a large, thumb-friendly "Tap to Speak" microphone button and live transcript box (no cluttered menus).
+2. Build and start the container:
+   ```bash
+   docker compose up --build
+   ```
 
-• Step 2 (Field Deal, SOW & Scheduling Command): The user says: "Just met Mehta Traders in Surat, they want 50 units on the Pro tier at 10% discount—draft the SOW and proposal, log my notes, and schedule our next meeting for Friday at 4 PM."
+3. Open your browser at [http://localhost:3000](http://localhost:3000).
 
-	• System Response: Plays a subtle confirmation chime, displays a voice summary banner ("Updated Mehta Traders: ₹2,25,000, Proposal & SOW ready, Meeting booked for Friday 4:00 PM"), and simultaneously updates four panels:
+## Environment Variables
+No external API keys are required to run this prototype—VaniOps works out of the box with deterministic local parsing and Wispr Flow / browser speech input:
+- `NODE_ENV=production` (configured automatically in `docker-compose.yml`)
 
-a) CRM Pipeline Board: Moves Mehta Traders to "Proposal Sent" with deal value in ₹, discount %, and clean English notes.
+## How to Test with Wispr Flow
+1. Open [http://localhost:3000](http://localhost:3000) or visit the live deployed app at [https://vani-revenue-copilot.lovable.app/](https://vani-revenue-copilot.lovable.app/).
+2. Click inside the **"Speak, type, or dictate with Wispr Flow..."** input box.
+3. Hold your Wispr Flow hotkey, speak a deal update or manager audit in English or Hinglish, release, and press **Enter**.
 
-b) Proposal & SOW Drawer: Generates a formatted PDF-ready Statement of Work and quote calculating unit price, 10% discount, and 18% GST.
+---
 
-c) Meeting Scheduler Card: Displays a confirmed calendar invite for Friday at 4:00 PM with agenda bullets.
+## Product Specification & Voice Architecture
 
-• Step 3 (Manager Pipeline Audit): A manager speaks: "Show me all deals over 2 lakhs stuck this week."
+### 1. Users & Languages
+- **Target Users:** Field sales executives visiting shops/factories (e.g., in Surat, Vadodara, Bengaluru), startup Account Executives, and RevOps managers auditing revenue.
+- **Languages & Accents:** Supports Indian English accents, code-switched Hinglish, and regional Indian inputs (Hindi, Gujarati, Tamil) transcribed via Wispr Flow or browser Web Speech API into a live voice input bar, normalizing final business records into clean English.
 
-• System Response: Filters the CRM table to highlight matching stalled deals, displays an executive summary card ("3 deals totaling ₹8,40,000 need follow-up"), and offers a one-tap "Send WhatsApp/Email Nudge" action.
+### 2. Step-by-Step Voice Flow
+- **Step 1 (Capture):** Opens directly to a large, thumb-friendly "Tap to Speak" microphone button and live transcript box.
+- **Step 2 (Field Deal, SOW & Scheduling Command):** Example spoken input: *"Just met Mehta Traders in Surat, they want 50 units on the Pro tier at 10% discount—draft the SOW and proposal, log my notes, and schedule our next meeting for Friday at 4 PM."*
+  - **System Response:** Plays a subtle confirmation chime, displays a voice summary banner (*"Updated Mehta Traders: ₹2,25,000, Proposal & SOW ready, Meeting booked for Friday 4:00 PM"*), and simultaneously updates:
+    - **CRM Pipeline Board:** Moves Mehta Traders to "Proposal Sent" with deal value in ₹, discount %, and clean English notes.
+    - **Proposal & SOW Drawer:** Generates a formatted Statement of Work and quote calculating unit price, 10% discount, and 18% GST.
+    - **Meeting Scheduler Card:** Displays a confirmed calendar invite for Friday at 4:00 PM with agenda bullets.
+- **Step 3 (Manager Pipeline Audit):** Example spoken input: *"Show me all deals over 2 lakhs stuck this week."*
+  - **System Response:** Filters the CRM table to highlight matching stalled deals, displays an executive summary card (*"3 deals totaling ₹8,40,000 need follow-up"*), and offers a one-tap "Send WhatsApp/Email Nudge" action.
 
-3. Edge Cases & Error Handling (When Things Go Wrong)
-
-• Background Traffic/Shop Noise: If audio confidence is low or background noise interrupts speech, display a yellow banner ("Noisy environment detected—caught partial update for Mehta Traders. Tap to add missing deal value or confirm?") instead of failing silently.
-
-• Code-Switching & Accents: When users mix Hindi/Gujarati words with English (e.g., "Mehta Traders ko 10% discount dena hai, Friday ko meeting fix karo"), display the detected language tag ("Hinglish -> English") alongside both raw transcript and translated English fields so users can verify accuracy.
-
-• Misheard Numbers, Names, or Dates: Highlight extracted entities (Client Name, ₹ Amount, Discount %, Date/Time) as editable inline pills. If a critical field like discount % or meeting time is ambiguous or missing, prompt with a quick voice/tap clarification chip (e.g., "Did you mean 15% or 50% discount?") before locking the SOW.
-
-4. Buildable Prototype Specs
-
-• Pre-populate the CRM with 4 realistic Indian B2B deals (Mehta Traders, Apex Textiles, Bharat Logistics, KiranaKart) and include 3 clickable "Test Voice Command" chips (English Deal+SOW, Hinglish Update, Manager Audit) so evaluators can test without a mic.
-
-• Layout: Mobile-first single-column view on phones; 2-column split on desktop (left: Voice Command Center & Transcript; right: tabbed CRM Board, SOW/Proposal Preview, and Scheduled Meetings).
-
-• Use React, Tailwind CSS, and local state with a deterministic rule-based/LLM parser so all voice commands work immediately with zero external API setup.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/040813bf-b78a-5a22-b7b8-36d46ec77097).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+### 3. Edge Cases & Error Handling
+- **Background Traffic/Shop Noise:** Flags low-confidence/noisy speech with a yellow warning banner instead of failing silently.
+- **Code-Switching & Accents:** Displays a detected language badge (`Hinglish -> English`) alongside raw and translated English fields.
+- **Misheard Numbers, Names, or Dates:** Highlights extracted entities (Client Name, ₹ Amount, Discount %, Date/Time) as editable inline pills or quick clarification chips before locking the SOW.
