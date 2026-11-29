@@ -3,7 +3,7 @@
 VaniOps is a responsive, voice-first Revenue Operations (RevOps) copilot built for Indian B2B field sales executives, regional distributors, and RevOps managers. It turns messy spoken updates (in English, Hinglish, and regional Indian languages) into structured CRM deal updates, GST-compliant quotes, Statements of Work (SOWs), scheduled follow-up meetings, and conversational pipeline audits.
 
 - **Live Deployed App:** [https://vani-revenue-copilot.lovable.app/](https://vani-revenue-copilot.lovable.app/)
-- **GitHub Repository:** [https://github.com](https://github.com)
+- **GitHub Repository:** [https://github.com](https://github.com/HELEE-09/vani-revenue-copilot)
 
 ## Key Capabilities
 - **Voice-First Capture (Wispr Flow + Web Speech API):** Dictate updates directly via Wispr Flow or the browser microphone into a live transcript bar.
